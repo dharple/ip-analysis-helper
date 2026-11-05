@@ -2,7 +2,6 @@
 
 namespace App\Command;
 
-use Doctrine\Common\Annotations\AnnotationReader;
 use Outsanity\IpAnalysis\SpecialAddressBlock;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -11,10 +10,9 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use Symfony\Component\Serializer\Annotation\SerializedName;
 use Symfony\Component\Serializer\Encoder\CsvEncoder;
 use Symfony\Component\Serializer\Mapping\Factory\ClassMetadataFactory;
-use Symfony\Component\Serializer\Mapping\Loader\AnnotationLoader;
+use Symfony\Component\Serializer\Mapping\Loader\AttributeLoader;
 use Symfony\Component\Serializer\NameConverter\MetadataAwareNameConverter;
 use Symfony\Component\Serializer\Normalizer\ArrayDenormalizer;
 use Symfony\Component\Serializer\Normalizer\GetSetMethodNormalizer;
@@ -28,7 +26,7 @@ class IanaConvertCommand extends Command
 {
     protected $fileFormat = "<?php\nreturn %s;";
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             ->addArgument('source', InputArgument::REQUIRED, 'Source file')
@@ -46,7 +44,7 @@ class IanaConvertCommand extends Command
 
         if (!file_exists($sourceFile)) {
             $io->error('File not found');
-            return 1;
+            return Command::FAILURE;
         }
 
         $destinationFile = $input->getArgument('destination') ?? preg_replace('/[.]csv$/', '.php', (string) $sourceFile);
@@ -60,14 +58,11 @@ class IanaConvertCommand extends Command
                 $io->warning('Overwriting destination file');
             } else {
                 $io->error('Destination file exists');
-                return 1;
+                return Command::FAILURE;
             }
         }
 
-        // why do I have to do this?!
-        class_exists(SerializedName::class);
-
-        $classMetadataFactory = new ClassMetadataFactory(new AnnotationLoader(new AnnotationReader()));
+        $classMetadataFactory = new ClassMetadataFactory(new AttributeLoader());
 
         $metadataAwareNameConverter = new MetadataAwareNameConverter($classMetadataFactory);
 
@@ -97,7 +92,7 @@ class IanaConvertCommand extends Command
         $data = file_get_contents($sourceFile);
         if (empty($data)) {
             $io->error('Empty file');
-            return 1;
+            return Command::FAILURE;
         }
 
         $blocks = $serializer->deserialize($data, 'Outsanity\IpAnalysis\SpecialAddressBlock[]', 'csv');
@@ -130,7 +125,7 @@ class IanaConvertCommand extends Command
 
             default:
                 $io->error('Invalid multicast option.  Must be one of: ipv4, ipv6');
-                return 1;
+                return Command::FAILURE;
         }
 
         $output = var_export($blocks, true);
@@ -145,6 +140,6 @@ class IanaConvertCommand extends Command
 
         $io->success('Generated file');
 
-        return 0;
+        return Command::SUCCESS;
     }
 }

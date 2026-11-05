@@ -52,13 +52,13 @@ Symfony MicroKernel console application — no HTTP routing, no web layer.
 
 **`src/Command/IanaConvertCommand.php`** is the entire business logic:
 - Uses `GetSetMethodNormalizer` + `CsvEncoder` for CSV deserialization
-- `@SerializedName` annotations map CSV column headers to object properties
+- `#[SerializedName]` attributes on `SpecialAddressBlock` (read via `AttributeLoader`) map CSV column headers to object properties
 - CIDR blocks covering multiple addresses are expanded/split
 - `--multicast` flag adds multicast address blocks for IPv4 or IPv6
 - `--force` flag overwrites existing output files
 
 ## Code Style
 
-The custom `outsanity/phpcs` ruleset (`vendor/outsanity/phpcs/Outsanity/ruleset.xml`) is the enforced standard. Run `composer phpcbf` after edits. Rector is configured for PHP 8.3 and Symfony 6.4 patterns (`rector.php`).
+The custom `outsanity/phpcs` ruleset (`vendor/outsanity/phpcs/Outsanity/ruleset.xml`) is the enforced standard. Run `composer phpcbf` after edits. Rector is configured for PHP 8.3 and Symfony 7.4 patterns (`rector.php`).
 
 [ip-analysis]: https://github.com/dharple/ip-analysis
