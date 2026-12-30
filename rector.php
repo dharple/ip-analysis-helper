@@ -18,4 +18,5 @@ return RectorConfig::configure()
         deadCode: true,
         symfonyCodeQuality: true,
     )
+    ->withFluentCallNewLine()
     ->withComposerBased(symfony: true);
