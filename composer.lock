@@ -61,12 +61,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/dharple/ip-analysis.git",
-                "reference": "08b76c0175755b79c99502046f90464d0ecacac2"
+                "reference": "433098c05c87b37af5173643fc0f9dd11bd6455a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dharple/ip-analysis/zipball/08b76c0175755b79c99502046f90464d0ecacac2",
-                "reference": "08b76c0175755b79c99502046f90464d0ecacac2",
+                "url": "https://api.github.com/repos/dharple/ip-analysis/zipball/433098c05c87b37af5173643fc0f9dd11bd6455a",
+                "reference": "433098c05c87b37af5173643fc0f9dd11bd6455a",
                 "shasum": ""
             },
             "require": {
@@ -75,12 +75,12 @@
             },
             "require-dev": {
                 "outsanity/phpcs": "^1.1.1",
-                "phpstan/phpstan": "^2.2.2",
-                "phpunit/phpunit": "^12.5.29",
-                "rector/rector": "^2.4.5",
-                "symfony/dotenv": "^6.4.39",
-                "symfony/flex": "^2.11.0",
-                "symfony/serializer": "^6.4.37"
+                "phpstan/phpstan": "^2.4.1",
+                "phpunit/phpunit": "^12.5.52",
+                "rector/rector": "^2.9.8",
+                "symfony/dotenv": "^6.4.53",
+                "symfony/flex": "^2.12.0",
+                "symfony/serializer": "^6.4.53"
             },
             "suggest": {
                 "symfony/serializer": "Serialization support for SpecialAddressBlock"
@@ -128,7 +128,7 @@
                 "source": "https://github.com/dharple/ip-analysis/tree/main",
                 "issues": "https://github.com/dharple/ip-analysis/issues"
             },
-            "time": "2027-01-02T06:10:57+00:00"
+            "time": "2027-01-02T06:44:15+00:00"
         },
         {
             "name": "phpdocumentor/reflection-common",
