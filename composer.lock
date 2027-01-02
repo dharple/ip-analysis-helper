@@ -61,12 +61,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/dharple/ip-analysis.git",
-                "reference": "a97e3f400ded40aa4a32ea060d2a4ead317c931b"
+                "reference": "08b76c0175755b79c99502046f90464d0ecacac2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dharple/ip-analysis/zipball/a97e3f400ded40aa4a32ea060d2a4ead317c931b",
-                "reference": "a97e3f400ded40aa4a32ea060d2a4ead317c931b",
+                "url": "https://api.github.com/repos/dharple/ip-analysis/zipball/08b76c0175755b79c99502046f90464d0ecacac2",
+                "reference": "08b76c0175755b79c99502046f90464d0ecacac2",
                 "shasum": ""
             },
             "require": {
@@ -128,7 +128,7 @@
                 "source": "https://github.com/dharple/ip-analysis/tree/main",
                 "issues": "https://github.com/dharple/ip-analysis/issues"
             },
-            "time": "2027-01-01T19:30:58+00:00"
+            "time": "2027-01-02T06:10:57+00:00"
         },
         {
             "name": "phpdocumentor/reflection-common",
